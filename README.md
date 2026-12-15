@@ -1,6 +1,6 @@
-# USERNAME.github.io
+# yufeihq.github.io
 
-Source of my personal website and blog — **<https://USERNAME.github.io>**
+Source of my personal website and blog — **<https://yufeihq.github.io>**
 
 A small static site: one page about me and my research, and a blog. It is built with [Astro](https://astro.build) and published to GitHub Pages on every push.
 
