@@ -8,7 +8,7 @@ export const site = {
 
   // Put your photo in /public (e.g. public/photo.jpg) and set this to '/photo.jpg'.
   // Leave empty to show a placeholder box.
-  photo: '/photo.jpg',
+ photo: '/photo.jpg.jpg',
 
   // The About section: an opening paragraph, your two lines of research, and a closing paragraph.
   // Everything in [brackets] is a placeholder to replace. Links can be written as [text](https://…).
