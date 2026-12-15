@@ -1,0 +1,35 @@
+---
+import 'katex/dist/katex.min.css'; // math styles, loaded on post pages only
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, postUrl, type Post } from '../../lib/posts';
+import { isoDate, longDate } from '../../lib/dates';
+import { typeset } from '../../lib/typeset';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <article>
+    <header class="post-header">
+      <h1 set:html={typeset(post.data.title) + (post.data.draft ? ' (draft)' : '')} />
+      <p class="date"><time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time></p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="post-nav">
+    <span>{older && <a href={postUrl(older)} set:html={'← ' + typeset(older.data.title)} />}</span>
+    <span>{newer && <a href={postUrl(newer)} set:html={typeset(newer.data.title) + ' →'} />}</span>
+  </nav>
+</Base>

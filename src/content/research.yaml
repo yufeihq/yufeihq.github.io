@@ -1,0 +1,62 @@
+# Papers, projects and presentations.
+# Add a new entry anywhere in the list; the site sorts each group newest first
+# (entries marked `selected: true` float to the top of their group).
+#
+# Fields:
+#   type      paper | project | presentation        (required)
+#   title     text                                   (required)
+#   year      number                                 (required, used for sorting)
+#   date      e.g. "Sep 2026" — shown instead of year (optional)
+#   authors   wrap your own name in **…** to bold it  (papers)
+#   venue     conference / journal / event / status  (optional)
+#   summary   one or two sentences                   (optional)
+#   url       where the title links to               (optional)
+#   links     label: url pairs, shown as [label]     (optional)
+#   selected  true to pin to the top of its group    (optional)
+
+- type: paper
+  title: "Prune to Probe: Causal Decision-Stability Probes for Efficient Reasoning"
+  authors: "**Yufei Qi**, Chonghe Jiang"
+  venue: arXiv preprint
+  year: 2026
+  date: Nov 2026
+  summary: "Repurposes localized, reversible pruning on MLP coordinates as a causal diagnostic probe to examine reasoning dynamics, early-stopping behavior, and the dissociation between internal decision stability and output correctness in LLMs."
+  url: https://arxiv.org/abs/2611.11034
+  links:
+    arXiv: https://arxiv.org/abs/2611.11034
+
+- type: project
+  title: "Evidence-Grounded Self-Distillation for Theory Learning in LLMs"
+  venue: work in progress
+  year: 2026
+  summary: "Tests whether a language model can learn a scientific theory from a limited set of interconnected color-naming papers by predicting unseen results, interpreting new evidence, and weighing rival explanations rather than simply recalling text. Uses on-policy self-distillation from a frozen self-teacher conditioned on verified feedback, paired with leakage-controlled evaluation on held-out papers."
+
+- type: project
+  title: "History of Language Tokenization in Formalism and Cybernetics"
+  venue: "master's thesis · work in progress"
+  year: 2026
+  summary: "Traces the twentieth-century history of language tokenization from Russian Formalism through Soviet cybernetics, and on to statistical and machine learning. Draws on Russian primary sources to reconstruct evolving conceptions of intelligence, learning, language, and form."
+
+- type: presentation
+  title: "(Im)mediation: Walter Benjamin's Moscow Diary and the Factography Movement"
+  venue: Association for Slavic, East European, and Eurasian Studies Annual Conference · Chicago
+  year: 2026
+  date: Nov 2026
+
+- type: presentation
+  title: "Antinomies of Russian Formalism: For and Against the Automation of Language"
+  venue: Society for Social Studies of Science Annual Meeting · Toronto
+  year: 2026
+  date: Oct 2026
+
+- type: presentation
+  title: "Antinomies of Russian Formalism: For and Against the Automation of Language"
+  venue: Meanings, Ontologies, and Structures of Artificial Intelligence in Culture and Society Symposium, Charles Babbage Institute · University of Minnesota
+  year: 2026
+  date: Oct 2026
+
+- type: presentation
+  title: "Plasticity of Cinematic Time: Parajanov's The Color of Pomegranates"
+  venue: North East Slavic, East European, and Eurasian Studies Conference · New York
+  year: 2026
+  date: Apr 2026

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, postUrl } from '../../lib/posts';
+import { isoDate } from '../../lib/dates';
+import { typeset } from '../../lib/typeset';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+<Base title="Writing">
+  <h1 class="page-title">Writing</h1>
+  {posts.length === 0 && <p>Nothing yet.</p>}
+  {years.map((y) => (
+    <>
+      <h2 class="year">{y}</h2>
+      <ul class="posts by-year">
+        {posts.filter((p) => p.data.date.getUTCFullYear() === y).map((p) => (
+          <li>
+            <span class="date">{isoDate(p.data.date).slice(5)}</span>
+            <a href={postUrl(p)} set:html={typeset(p.data.title) + (p.data.draft ? ' (draft)' : '')} />
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</Base>

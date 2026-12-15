@@ -1,0 +1,75 @@
+# Sample CV, shown until you add your own.
+#
+# To write your CV: copy this file to  cv.yaml  (same folder) and edit the copy.
+# cv.yaml is listed in .gitignore, so it stays on your computer and is NOT uploaded
+# to the public repository until you decide to publish it (see the README).
+#
+# A section is one of three kinds:
+#   entries:  dated rows — years, title, org, location, details (all optional except title)
+#   items:    label + text rows — for skills, languages, interests
+#   from:     papers | projects | presentations — filled in from research.yaml, nothing to retype
+#
+# Text can contain links written as [text](https://…).
+
+summary: >
+  [Two or three sentences: what you work on, what you are looking for.]
+
+sections:
+  - title: Education
+    entries:
+      - years: 2024 – present
+        title: "[Degree, e.g. M.S. in Computer Science]"
+        org: "[University]"
+        location: "[City, Country]"
+        details:
+          - "[Focus, thesis title or advisor]"
+          - "[GPA or distinction, if you want it shown]"
+      - years: 2020 – 2024
+        title: "[Degree, e.g. B.A. in …]"
+        org: "[University]"
+        location: "[City, Country]"
+
+  - title: Research experience
+    entries:
+      - years: 2025 – present
+        title: "[Role, e.g. Research assistant]"
+        org: "[Lab or group]"
+        location: "[University]"
+        details:
+          - "[What you worked on and what came out of it.]"
+          - "[A second line, if needed.]"
+      - years: Summer 2024
+        title: "[Role]"
+        org: "[Organisation]"
+        details:
+          - "[One line.]"
+
+  - title: Publications
+    from: papers
+
+  - title: Presentations
+    from: presentations
+
+  - title: Honors and awards
+    entries:
+      - years: 2025
+        title: "[Award or fellowship]"
+        org: "[Awarding body]"
+      - years: 2023
+        title: "[Award]"
+        org: "[Awarding body]"
+
+  - title: Teaching
+    entries:
+      - years: Fall 2025
+        title: "[Teaching assistant, Course name]"
+        org: "[University]"
+
+  - title: Skills
+    items:
+      - label: Programming
+        text: "[Python, PyTorch, …]"
+      - label: Languages
+        text: "[Chinese (native), English (fluent), …]"
+      - label: Interests
+        text: "[…]"

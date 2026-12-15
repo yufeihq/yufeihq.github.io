@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { typeset } from '../lib/typeset';
+
+interface Props { entry: CollectionEntry<'research'>['data'] }
+const { entry } = Astro.props;
+const meta = [entry.authors, entry.venue, entry.date ?? String(entry.year)].filter(Boolean).join(' · ');
+---
+<div class="entry" data-type={entry.type}>
+  <p class="title">{entry.url ? <a href={entry.url} set:html={typeset(entry.title)} /> : <Fragment set:html={typeset(entry.title)} />}</p>
+  <p class="meta" set:html={typeset(meta)} />
+  {entry.summary && <p class="summary" set:html={typeset(entry.summary)} />}
+  {Object.keys(entry.links).length > 0 && (
+    <p class="elinks">{Object.entries(entry.links).map(([label, href]) => <a href={href}>[{label}]</a>)}</p>
+  )}
+</div>

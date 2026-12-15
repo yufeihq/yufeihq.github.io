@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import textFont from '../fonts/site-serif-roman-latin.woff2?url';
+import { site } from '../site.config';
+import { cvVisible } from '../lib/cv';
+import { lastUpdated, monthYear } from '../lib/dates';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean; // keep this page out of search engines
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const on = (switches: Record<string, unknown>) => Object.keys(switches).filter((k) => switches[k]).join(' ');
+
+// The bar at the top of every page. CV joins it once that page exists.
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Home', href: '/', current: path === '/' },
+  { label: 'Writing', href: '/blog/', current: path.startsWith('/blog') },
+  ...(cvVisible ? [{ label: 'CV', href: '/cv/', current: path.startsWith('/cv') }] : []),
+];
+
+// Requests to crawlers (see `crawlers` in src/site.config.ts). Well-behaved bots follow them.
+const robots = [
+  !site.crawlers.searchEngines || noindex ? 'noindex, nofollow' : 'index, follow',
+  'noarchive',                            // no cached copies of the page
+  !site.crawlers.ai && 'noai, noimageai', // not for AI training
+].filter(Boolean).join(', ');
+---
+<!doctype html>
+<html lang="en" data-fx={on(site.effects)} data-protect={on(site.protect) || undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={robots} />
+  {!site.crawlers.ai && <meta name="tdm-reservation" content="1" />}
+  <link rel="canonical" href={new URL(path, Astro.site)} />
+  <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <!-- Before paint: apply the saved theme (default: light) and mark the first page of a visit. -->
+  <script is:inline>
+    try {
+      var d = document.documentElement;
+      if (localStorage.getItem('theme') === 'dark') d.dataset.theme = 'dark';
+      if (!sessionStorage.getItem('seen')) { d.classList.add('first-load'); sessionStorage.setItem('seen', '1'); }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  {site.effects.background && <canvas class="bg" aria-hidden="true"></canvas>}
+  <main>
+    <nav class="bar">
+      <div class="nav">
+        {nav.map((item) => <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>)}
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">dark</button>
+    </nav>
+    <slot />
+    <footer>
+      <span>© {new Date().getFullYear()} {site.name}<span class="sep">·</span>Last updated <time datetime={lastUpdated.slice(0, 7)}>{monthYear(lastUpdated)}</time></span>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+  </main>
+  <script>
+    import '../scripts/effects';
+  </script>
+</body>
+</html>

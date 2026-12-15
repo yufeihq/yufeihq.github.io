@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ResearchEntry from '../components/ResearchEntry.astro';
+import { site } from '../site.config';
+import { getPosts, postUrl } from '../lib/posts';
+import { isoDate } from '../lib/dates';
+import { typeset, emailText } from '../lib/typeset';
+
+const research = (await getCollection('research')).map((e) => e.data);
+const groups = [
+  { type: 'paper', heading: 'Papers' },
+  { type: 'project', heading: 'Projects' },
+  { type: 'presentation', heading: 'Presentations' },
+]
+  .map((g) => ({
+    ...g,
+    items: research
+      .filter((e) => e.type === g.type)
+      .sort((a, b) => Number(b.selected) - Number(a.selected) || b.year - a.year),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const posts = (await getPosts()).slice(0, site.recentPosts);
+const email = emailText(site.email);
+---
+<Base>
+  <header class="top">
+    <div class="intro">
+      <h1 data-scramble>{site.name}</h1>
+      <p class="tagline" set:html={typeset(site.tagline)} />
+      <p class="contact">
+        {email && <span>{email}</span>}
+        {site.links.map((l) => l.icon
+          ? <a class="icon" href={l.href} aria-label={l.label} title={l.label}><Icon name={l.icon} /></a>
+          : <a href={l.href}>{l.label}</a>)}
+      </p>
+    </div>
+    <div class="photo">
+      {site.photo ? <img src={site.photo} alt={site.name} draggable="false" /> : <span>photo</span>}
+    </div>
+  </header>
+
+  <section class="about">
+    <h2 class="label">About</h2>
+    <p set:html={typeset(site.about.intro)} />
+    {site.about.lines.map((line) => (
+      <p class="line"><em set:html={typeset(line.title) + '.'} /> <Fragment set:html={typeset(line.text)} /></p>
+    ))}
+    <p set:html={typeset(site.about.closing)} />
+  </section>
+
+  {groups.length > 0 && (
+    <section>
+      <h2 class="label">Research</h2>
+      {groups.map((g) => (
+        <>
+          <h3 class="group">{g.heading}</h3>
+          {g.items.map((entry) => <ResearchEntry entry={entry} />)}
+        </>
+      ))}
+    </section>
+  )}
+
+  <section>
+    <h2 class="label">Writing</h2>
+    {posts.length > 0 ? (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li><span class="date">{isoDate(p.data.date)}</span><a href={postUrl(p)} set:html={typeset(p.data.title)} /></li>
+        ))}
+      </ul>
+    ) : <p>Nothing yet.</p>}
+    <p><a href="/blog/">All posts →</a></p>
+  </section>
+</Base>

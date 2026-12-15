@@ -1,0 +1,78 @@
+---
+// The CV page, at /cv/. It exists only when `cv.published` is true in src/site.config.ts
+// (or in a local preview); otherwise the address simply does not exist on the public site.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { cvVisible, loadCv } from '../lib/cv';
+import { typeset, emailText } from '../lib/typeset';
+
+export function getStaticPaths() {
+  return cvVisible ? [{ params: { cv: 'cv' } }] : [];
+}
+
+const cv = loadCv();
+const research = (await getCollection('research')).map((e) => e.data);
+const kind = { papers: 'paper', projects: 'project', presentations: 'presentation' } as const;
+const fromResearch = (from: keyof typeof kind) =>
+  research.filter((e) => e.type === kind[from]).sort((a, b) => Number(b.selected) - Number(a.selected) || b.year - a.year);
+
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const contact = [{ text: emailText(site.email), href: '' }, ...site.links.map((l) => ({ text: bare(l.href), href: l.href }))].filter((c) => c.text);
+---
+<Base title="CV" description={`Curriculum vitae of ${site.name}.`} noindex={!site.cv.searchable}>
+  <div class="cv">
+    {!site.cv.published && (
+      <p class="cv-note no-print">
+        Private preview — this page is not on the public site. {cv.isSample && 'It shows the sample CV; copy src/content/cv.example.yaml to cv.yaml to write your own. '}
+        To publish it, see “CV” in the README.
+      </p>
+    )}
+
+    <header>
+      <div class="cv-head">
+        <h1>{site.name}</h1>
+        <button class="cv-print no-print" type="button" data-print>Print / save as PDF</button>
+      </div>
+      <p class="cv-contact">
+        {contact.map((c, i) => <>{i > 0 && <span class="sep">·</span>}{c.href ? <a href={c.href}>{c.text}</a> : <span>{c.text}</span>}</>)}
+      </p>
+    </header>
+    {cv.summary && <p class="cv-summary" set:html={typeset(cv.summary.trim())} />}
+
+    {cv.sections.map((section) => (
+      <section>
+        <h2 class="label">{section.title}</h2>
+
+        {section.entries?.map((e) => (
+          <div class="cv-row">
+            <div class="cv-when">{e.years}</div>
+            <div class="cv-what">
+              <p>
+                <span set:html={typeset(e.title)} />{e.org && <>, <span class="org" set:html={typeset(e.org)} /></>}{e.location && <span class="where" set:html={' · ' + typeset(e.location)} />}
+              </p>
+              {e.details.length > 0 && <ul>{e.details.map((d) => <li set:html={typeset(d)} />)}</ul>}
+            </div>
+          </div>
+        ))}
+
+        {section.from && fromResearch(section.from).map((e) => (
+          <div class="cv-row">
+            <div class="cv-when">{e.date ?? e.year}</div>
+            <div class="cv-what">
+              <p>{e.url ? <a href={e.url} set:html={typeset(e.title)} /> : <Fragment set:html={typeset(e.title)} />}</p>
+              <p class="meta" set:html={typeset([e.authors, e.venue].filter(Boolean).join(' · '))} />
+            </div>
+          </div>
+        ))}
+
+        {section.items?.map((item) => (
+          <div class="cv-row item">
+            <div class="cv-when">{item.label}</div>
+            <div class="cv-what"><p set:html={typeset(item.text)} /></div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>
