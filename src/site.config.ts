@@ -19,7 +19,7 @@ My research approaches this question from two angles.`,
       {
         title: 'Empirical learning dynamics',
         text: `I’m increasingly interested in how large language models internalize knowledge when they improve
-themselves, and in how we can probe and control their reasoning. Much of these works is in collaboration with [Chonghe Jiang](https://chonghe-jiang.github.io/)`,
+themselves, and in how we can probe and control their reasoning. Much of this work is in collaboration with [Chonghe Jiang](https://chonghe-jiang.github.io/)`,
       },
       {
         title: 'History and philosophy of computation and representation',
